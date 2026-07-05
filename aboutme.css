@@ -1,0 +1,116 @@
+/*  Biodata Section*/
+
+.biodata-section {
+    padding: 5rem 0;
+    background-color: #f8fafc; /* Very soft grey background */
+}
+
+.biodata-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.biodata-header h2 {
+    font-size: 2.5rem;
+    color: #1e293b; /* Dark slate */
+}
+
+/* The Main Card Layout */
+.biodata-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Image Container (Left Side) */
+.biodata-image-container {
+    flex: 0 0 35%; /* Takes up 35% of the card width */
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    background-color: #f1f5f9; /* Slight contrast for the image background */
+}
+
+.biodata-img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover; /* Keeps your photo from stretching */
+    border-radius: 50%; /* Makes your photo a perfect circle */
+    border: 5px solid #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Details Container (Right Side) */
+.biodata-details {
+    flex: 1; /* Takes up the remaining space */
+    padding: 3rem;
+}
+
+/* List Styling */
+.biodata-list {
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+.biodata-list li {
+    display: flex;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e2e8f0; /* Light line between items */
+}
+
+.biodata-list li:last-child {
+    border-bottom: none; /* Removes the line on the very last item */
+}
+
+/* Aligns the titles (Name, ID, etc.) perfectly */
+.bio-label {
+    flex: 0 0 150px; /* Sets a strict width so the colons align */
+    font-weight: 700;
+    color: #475569;
+}
+
+.bio-value {
+    color: #1e293b;
+    font-weight: 500;
+}
+
+/* Link Styling */
+.bio-value a {
+    color: #2563eb; /* Clean blue link */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.bio-value a:hover {
+    color: #1d4ed8; /* Darker blue when hovered */
+    text-decoration: underline;
+}
+
+/* --- Responsive Adjustments for Mobile --- */
+@media (max-width: 768px) {
+    .biodata-card {
+        flex-direction: column; /* Stacks the image on top of the text */
+    }
+    
+    .biodata-image-container {
+        flex: 100%;
+        width: 100%;
+        padding: 3rem 2rem 1rem 2rem;
+    }
+    
+    .biodata-details {
+        padding: 2rem;
+        width: 100%;
+    }
+    
+    .biodata-list li {
+        flex-direction: column; /* Stacks label and value on very small screens */
+        gap: 0.3rem;
+    }
+}

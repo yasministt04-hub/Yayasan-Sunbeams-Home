@@ -1,0 +1,452 @@
+vol.css
+/* Add this at the very top of your CSS file */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 1. Core Reset & Variables (Soft Pastel Yellow Corporate Palette)
+    */
+:root {
+    --primary-color: #2d3748;   
+    --accent-color: #fef08a;    
+    --accent-hover: #fde047;    
+    --text-color: #4a5568;      
+    --text-light: #718096;     
+    --bg-light: #fefce8;       
+    --white: #ffffff;
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+/* Utilities */
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 2. Components (Buttons) */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: 1px solid #e2e8f0;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--accent-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* 3. Header & Navigation Layout (Flexbox)*/
+
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid #edf2f7;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.logo span {
+    background-color: var(--accent-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 4. Hero Image Header Layout */
+
+.hero-header {
+    position: relative;
+    padding: 10rem 0;
+    
+    /* Updated background-image path pointing to your local folder */
+    background-image: linear-gradient(rgba(26, 32, 44, 0.75), rgba(26, 32, 44, 0.85)), 
+                      url('image/sunheaderedited.jpg');
+                      
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+}
+.hero-container {
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: #e2e8f0; 
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* 5. Services Layout (CSS Grid) */
+
+.services {
+    padding: 6rem 0;
+    background-color: var(--bg-light); /* Soft background tint */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.service-card {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(234, 179, 8, 0.05); /* Very subtle yellow glow */
+}
+
+.service-card .icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+
+
+ /*Volunteer Page Styles */
+
+/* --- 1. Volunteer Header --- */
+.volunteer-header {
+    padding: 6rem 0 4rem;
+    background-color: #f8fafc; /* Very soft gray/blue */
+    text-align: center;
+}
+
+.volunteer-header h2 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.volunteer-subtitle {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* --- 2. Roles Section --- */
+.volunteer-roles {
+    padding: 5rem 0;
+    background-color: var(--white);
+}
+
+.section-title {
+    margin-bottom: 4rem;
+}
+
+.section-title h3 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.section-title p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 2x2 Grid for Desktop */
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+/* Individual Role Cards */
+.role-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border-color: #f9a8d4; /* Soft pink border on hover to match the theme */
+}
+
+.role-icon {
+    font-size: 2.5rem;
+    color: #f472b6; /* Matching pink tone from the donate page */
+    margin-bottom: 1.5rem;
+}
+
+.role-card h4 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.role-card p {
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- 3. Info & FAQ Section --- */
+.volunteer-info {
+    padding: 5rem 0;
+    background-color: #fff0f4; /* Using that same beautiful soft pink from the donate page */
+}
+
+.info-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    align-items: center;
+}
+
+.info-text {
+    flex: 1.5; /* Takes up slightly more room than the CTA box */
+}
+
+.info-text h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.faq-item {
+    margin-bottom: 2rem;
+}
+
+.faq-item h5 {
+    font-size: 1.2rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.faq-item h5 i {
+    color: #10b981; /* Green checkmark */
+    font-size: 1.3rem;
+}
+
+.faq-item p {
+    color: #475569;
+    padding-left: 2rem; /* Indents the text so it aligns neatly under the title */
+    line-height: 1.6;
+}
+
+/* --- 4. Call to Action Box --- */
+.volunteer-cta {
+    flex: 1;
+    background-color: var(--primary-color); /* Dark blue/theme color */
+    color: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.volunteer-cta h3 {
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.volunteer-cta p {
+    color: #f1f5f9;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* The Button */
+.btn-volunteer {
+    display: inline-block;
+    background-color: #f59e0b; /* Bright, inviting yellow/orange */
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.btn-volunteer:hover {
+    background-color: #d97706; /* Darker orange on hover */
+}
+
+.cta-phone {
+    font-size: 1.1rem !important;
+    margin-bottom: 0 !important;
+}
+
+.cta-phone strong {
+    color: #fcd34d; /* Yellow highlight for the phone number */
+}
+
+
+/* Footer Layout */
+
+.footer {
+    background-color: #1a202c;     
+	color: #a0aec0; 
+    padding: 2.5rem 0;
+    border-top: 3px solid var(--accent-hover); 
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.footer-container p {
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+
+/* Footer Disclaimer */
+
+.disclaimer-container {
+    margin-top: 2rem; 
+    padding-top: 1.5rem;
+    border-top: 1px solid #2d3748; 
+    text-align: center; 
+}
+
+.disclaimer-container p {
+    font-size: 0.85rem; 
+    color: #718096; 
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+
+/* --- Footer Best Viewed Text --- */
+.best-viewed {
+    margin-top: 0.5rem; /* Adds a tiny bit of space between the two paragraphs */
+    font-style: italic;
+    opacity: 0.7; /* Makes it slightly faded so it doesn't distract from the main disclaimer */
+}

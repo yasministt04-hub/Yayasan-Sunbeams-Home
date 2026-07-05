@@ -1,0 +1,398 @@
+/* Add this at the very top of your CSS file */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 1. Core Reset & Variables (Soft Pastel Yellow Corporate Palette)
+    */
+:root {
+    --primary-color: #2d3748;   
+    --accent-color: #fef08a;    
+    --accent-hover: #fde047;    
+    --text-color: #4a5568;      
+    --text-light: #718096;     
+    --bg-light: #fefce8;       
+    --white: #ffffff;
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+/* Utilities */
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 2. Components (Buttons) */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: 1px solid #e2e8f0;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--accent-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* 3. Header & Navigation Layout (Flexbox)*/
+
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid #edf2f7;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.logo span {
+    background-color: var(--accent-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 4. Hero Image Header Layout */
+
+.hero-header {
+    position: relative;
+    padding: 10rem 0;
+    
+    /* Updated background-image path pointing to your local folder */
+    background-image: linear-gradient(rgba(26, 32, 44, 0.75), rgba(26, 32, 44, 0.85)), 
+                      url('image/sunheaderedited.jpg');
+                      
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+}
+.hero-container {
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: #e2e8f0; 
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* 5. Services Layout (CSS Grid) */
+
+.services {
+    padding: 6rem 0;
+    background-color: var(--bg-light); /* Soft background tint */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.service-card {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(234, 179, 8, 0.05); /* Very subtle yellow glow */
+}
+
+.service-card .icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+
+
+/*  Donation Banner Image */
+
+.donate-banner-container {
+    max-width: 850px; /* EXACTLY matches the pink card's width! */
+    margin: 0 auto 2rem auto; /* Centers it and adds space between image and pink card */
+}
+
+.donate-banner-img {
+    width: 100%;
+    height: 360px; /* You can make this taller or shorter depending on your photo */
+    object-fit: cover; /* Prevents the image from stretching or looking squished */
+    border-radius: 20px; /* Matches the cute rounded corners of the pink card */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Adds a very soft shadow */
+    display: block; /* Removes any weird empty space underneath the image */
+}
+
+/* On mobile phones, we just adjust the height so it doesn't take up the whole screen */
+@media (max-width: 768px) {
+    .donate-banner-img {
+        height: 200px; 
+    }
+}
+
+
+/*  Soft Pink Donation Container */
+
+.donate-section {
+    padding: 5rem 0;
+    background-color: var(--white);
+}
+
+/* The Main Pink Box */
+.pink-donate-card {
+    background-color: #fff0f4; /* A beautiful soft, warm pink */
+    max-width: 850px;
+    margin: 0 auto 4rem auto;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(200, 150, 160, 0.15); /* Soft pinkish shadow */
+    text-align: center;
+}
+
+.card-intro h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card-intro p {
+    color: var(--text-color);
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* The Side-by-Side Flexbox */
+.donate-flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.7); /* Translucent white inner box */
+    padding: 2.5rem;
+    border-radius: 16px;
+    gap: 2rem;
+}
+
+/* Left Side (Bank) */
+.bank-side {
+    flex: 1; /* Takes up half the space */
+    text-align: left;
+    padding-right: 2rem;
+    border-right: 2px dashed #f9a8d4; /* Cute pink dashed line separating them */
+}
+
+.bank-side h4, .qr-side h4 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.bank-side i, .qr-side i {
+    color: #f472b6; /* Pink icon color */
+    margin-right: 0.5rem;
+}
+
+.bank-side p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Right Side (QR) */
+.qr-side {
+    flex: 1; /* Takes up the other half */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: #fff;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* --- Mobile Responsiveness --- */
+/* On phones, this forces the Bank Details to stack ON TOP of the QR code */
+@media (max-width: 768px) {
+    .pink-donate-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .donate-flex-container {
+        flex-direction: column; /* Stacks them vertically */
+        gap: 3rem;
+    }
+    
+    .bank-side {
+        border-right: none; /* Removes the vertical line */
+        border-bottom: 2px dashed #f9a8d4; /* Adds a horizontal line instead */
+        padding-right: 0;
+        padding-bottom: 2rem;
+        text-align: center; /* Centers the bank text on mobile */
+    }
+}
+
+
+/*Footer Layout */
+
+.footer {
+    background-color: #1a202c;     
+	color: #a0aec0; 
+    padding: 2.5rem 0;
+    border-top: 3px solid var(--accent-hover); 
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.footer-container p {
+    font-size: 0.95rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+
+/* Footer Disclaimer */
+
+.disclaimer-container {
+    margin-top: 2rem; 
+    padding-top: 1.5rem;
+    border-top: 1px solid #2d3748; 
+    text-align: center; 
+}
+
+.disclaimer-container p {
+    font-size: 0.85rem; 
+    color: #718096; 
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+
+/* --- Footer Best Viewed Text --- */
+.best-viewed {
+    margin-top: 0.5rem; /* Adds a tiny bit of space between the two paragraphs */
+    font-style: italic;
+    opacity: 0.7; /* Makes it slightly faded so it doesn't distract from the main disclaimer */
+}
